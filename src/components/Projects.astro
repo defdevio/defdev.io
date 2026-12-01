@@ -2,13 +2,13 @@
 const projects = [
   {
     name: 'OpenDepot',
-    tagline: 'Self-hosted OpenTofu & Terraform registry',
+    tagline: 'Kubernetes-native registry for OpenTofu, Terraform, agents & skills',
     description:
-      'A Kubernetes-native module and provider registry built for teams that want full ownership of their IaC supply chain — no JFrog required.',
+      'Self-hosted cloud-native artifact registry for OpenTofu and Terraform modules and providers that now ships agents and skills as signed versions. The opendepot CLI can run as a tool hook in Claude Code, Codex, or Copilot. Before each tool call, it checks installed files against a committed lock file and blocks anything that no longer matches.',
     badge: 'Open Source',
     badgeClass: 'bg-emerald-900/50 text-emerald-400 border border-emerald-700/40',
     logo: '/img/opendepot_dark_logo.svg',
-    tags: ['Kubernetes', 'OpenTofu', 'Terraform', 'Go'],
+    tags: ['Kubernetes', 'OpenTofu', 'Terraform', 'Agents', 'Skills', 'Go'],
     links: [
       { label: 'Home', href: 'https://opendepot.defdev.io/', type: 'home' },
       { label: 'Docs', href: 'https://opendepot.defdev.io/docs/', type: 'docs' },
@@ -16,16 +16,18 @@ const projects = [
     ],
   },
   {
-    name: 'ferme',
-    tagline: 'End-to-end MLOps pipeline for IaC security fine-tuning',
+    name: 'areyoubetterthan.ai',
+    tagline: 'The human control group for SWE-bench',
     description:
-      'Discovers and scores every module in the OpenTofu Registry via a concurrent Go ingester (Trivy + TFLint), curates QLoRA-ready training pairs using a teacher LLM, and fine-tunes security-aware IaC code models — all in a reproducible, phase-driven pipeline.',
-    badge: 'MLOps',
-    badgeClass: 'bg-blue-900/50 text-blue-400 border border-blue-700/40',
-    logo: '/img/ferme_logo_dark.svg',
-    tags: ['Python', 'Go', 'QLoRA', 'LLMs', 'IaC Security', 'Data Pipelines'],
+      'AI coding agents are ranked on how many real GitHub issues they can fix. Nobody measured the humans. Take the exact same tasks, graded by the exact same tests, and find out where you land.',
+    badge: 'Benchmark',
+    badgeClass: 'bg-amber-900/50 text-amber-400 border border-amber-700/40',
+    logo: '/img/human_vs_ai.svg',
+    logoClass: 'h-8 w-8 p-0.5 rounded-md bg-amber-400',
+    tags: ['SWE-bench', 'AI Agents', 'Evaluation', 'Benchmarks'],
     links: [
-      { label: 'GitHub', href: 'https://github.com/tonedefdev/ferme', type: 'github' },
+      { label: 'Home', href: 'https://areyoubetterthan.ai/', type: 'home' },
+      { label: 'How it works', href: 'https://areyoubetterthan.ai/methodology', type: 'docs' },
     ],
   },
   {
@@ -34,7 +36,7 @@ const projects = [
     description:
       'Securely store and retrieve Terraform and OpenTofu credentials using your OS keychain or cloud secret managers — no plaintext secrets on disk.',
     badge: 'Security',
-    badgeClass: 'bg-amber-900/50 text-amber-400 border border-amber-700/40',
+    badgeClass: 'bg-purple-900/50 text-purple-400 border border-purple-700/40',
     logo: '/img/terracreds.png',
     tags: ['Go', 'Security', 'Terraform', 'OpenTofu'],
     links: [
@@ -47,11 +49,11 @@ const projects = [
 <section id="projects" class="py-28 px-6 bg-zinc-900/40">
   <div class="max-w-6xl mx-auto">
     <div class="text-center mb-16">
-      <p class="text-purple-400 font-medium text-xs uppercase tracking-widest mb-3">Open Source</p>
+      <p class="text-purple-400 font-medium text-xs uppercase tracking-widest mb-3">Selected Work</p>
       <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Projects</h2>
       <div class="h-px w-16 bg-purple-700 mx-auto rounded-full"></div>
       <p class="text-zinc-400 mt-6 max-w-lg mx-auto text-sm leading-relaxed">
-        Tools built from real-world problems. All open source, all battle-tested.
+        Tools built from real-world problems, for infrastructure teams and the AI agents working alongside them.
       </p>
     </div>
 
@@ -60,14 +62,14 @@ const projects = [
         projects.map((project) => (
           <div class="bg-zinc-900 border border-zinc-800 hover:border-purple-700/50 rounded-xl p-6 flex flex-col transition-all duration-200 group hover:shadow-xl hover:shadow-purple-900/10">
             <!-- Icon + badge row -->
-            <div class="flex items-center justify-between mb-5">
-              <div class="h-12 flex items-center">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div class="h-12 flex items-center shrink-0">
                 {project.logo
                   ? <img src={project.logo} alt={project.name} class={project.logo.endsWith('.png') ? 'h-12 w-12 object-contain' : (project.logoClass ?? 'h-7')} />
                   : <span class="text-3xl leading-none">{project.icon}</span>
                 }
               </div>
-              <span class={`text-xs font-medium px-2.5 py-1 rounded-full ${project.badgeClass}`}>
+              <span class={`text-xs font-medium px-2.5 py-1 rounded-full whitespace-nowrap ${project.badgeClass}`}>
                 {project.badge}
               </span>
             </div>

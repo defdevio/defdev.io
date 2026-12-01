@@ -91,35 +91,33 @@ const philosophy = [
     <!-- AI & ML highlight row -->
     <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-8 mb-16">
       <div class="flex flex-col md:flex-row items-start md:items-center gap-6 mb-8">
-        <img src="/img/ferme_logo_dark.svg" alt="ferme" class="h-8 flex-shrink-0" />
         <div>
           <h3 class="text-base font-semibold text-white">AI & Machine Learning</h3>
           <p class="text-zinc-400 text-sm mt-1 leading-relaxed">
-            Building agentic workflows, data ingestion pipelines, and fine-tuned models that put domain knowledge
-            directly into the model weights — not just the prompt.
+            Agent tooling, evaluation, and model work I build and ship myself, not just advise on.
           </p>
         </div>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           {
-            title: 'Agentic AI',
-            desc: 'Multi-step autonomous workflows that plan, execute, and self-correct — grounded in real infrastructure context.',
+            title: 'Agent & Skill Distribution',
+            desc: 'Agents and skills published from Git and installed with a CLI that verifies signatures and hashes before anything is written to disk.',
             icon: 'M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5',
           },
           {
-            title: 'Data Ingestion Pipelines',
-            desc: 'High-throughput concurrent pipelines in Go and Python — from API discovery through scoring, filtering, and structured output.',
+            title: 'Agent Guardrails',
+            desc: 'The opendepot CLI runs as a tool hook in Claude Code, Codex, or Copilot. Before each tool call, it checks installed agent and skill files against a committed lock file and blocks anything that changed.',
             icon: 'M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z',
           },
           {
-            title: 'Model Fine-Tuning',
-            desc: 'QLoRA and supervised fine-tuning of open-weight LLMs using carefully curated, domain-specific training pairs and teacher-student pipelines.',
+            title: 'AI Evaluation',
+            desc: 'A human control group for SWE-bench: the same tasks, graded by the same tests, scored against AI coding agents.',
             icon: 'M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z M15 12a3 3 0 11-6 0 3 3 0 016 0z',
           },
           {
-            title: 'LLM Workflows',
-            desc: 'Teacher-student generation, quality filtering, dataset versioning, and Ollama-backed local inference — all production-grade.',
+            title: 'Fine-Tuning & Data Pipelines',
+            desc: 'Ingest and score the OpenTofu Registry at scale, curate training pairs with a teacher LLM, then QLoRA fine-tune open-weight code models for IaC security.',
             icon: 'M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z',
           },
         ].map((item) => (
