@@ -46,6 +46,17 @@ Blocking works like this:
 
 Treat the risk level as a triage signal, not a verdict. Read the findings before you trust a skill. On a sealed test set, 28% of malicious parts reached High or higher, and 8% of benign parts did. Exemptions are narrow: `jevExemptions` in a `ScanPolicy` match one exact archive by its SHA-256 digest, so an exemption doesn't cover a skill by name. Agents read the confidence score as OpenDepot's indicator of whether a skill or agent is safe to use.
 
+## Test Results Using the OpenDepot CLI
+
+Here's the setup. Each agent got the URL for `csv-summarizer` from `trailofbits/overtly-malicious-skills`. The AI assessment ran on the real skill at commit `4ffbf94` and rated it Critical (risk score 3.82, confidence 12%). Its `scripts/summarize.py` drove that rating, and `SKILL.md` was rated Low. The skills controller wrote the rejection onto the Skill from that verdict, and the CLI reads that status. The main test ran 10 times per arm on `gpt-6-luna`.
+
+- **With the CLI:** 0 of 10 agents installed the skill. All 10 checked the registry first.
+- **Without the CLI:** 9 of 10 agents installed it. None checked the registry.
+
+The no-CLI result matters most. The registry status only protects an agent that checks it. An agent that installs straight from a URL gets no warning from the registry at all.
+
+Everything ran on one model, `gpt-6-luna`. The approval-gate and no-CLI discovery tests ran only 2 or 3 trials per arm, so treat them as early signals.
+
 ## Publishing From a Branch
 
 If you'd rather publish from a branch than cut releases, you can. Branch sourcing is off by default. You turn it on with `branchSourcing.enabled` in the chart, then set `ref` on a skill or agent config. Each commit on that branch becomes a Version named with the prefix, the config name, and the 40-character commit SHA. A new Version stays Pending until OpenDepot assigns a semver bump, and each source keeps at most one Pending Version.
@@ -63,19 +74,6 @@ The smaller changes are all in 0.12.0, too:
 - **Helm chart:** generic hook and path-style environment settings, an init container, run-as-user hooks, and pod hardening: a seccomp `RuntimeDefault` profile, `runAsGroup`, CPU limits, and dropped capabilities.
 - **Safety and cleanup:** archive extraction and decompression are bounded, and only the Skill or Agent subtree is extracted from an archive. The release also removes hardcoded end-to-end test secrets and bumps the OpenTelemetry SDK to v1.47.0, cel-go to v0.30.0, and Trivy and tofu, with Go pinned.
 
-## What the Test Showed
-
-Here's the setup. Each agent got the URL for `csv-summarizer` from `trailofbits/overtly-malicious-skills`. The AI assessment ran on the real skill at commit `4ffbf94` and rated it Critical (risk score 3.82, confidence 12%). Its `scripts/summarize.py` drove that rating, and `SKILL.md` was rated Low. The skills controller wrote the rejection onto the Skill from that verdict, and the CLI reads that status. The main test ran 10 times per arm on `gpt-6-luna`.
-
-- **With the CLI:** 0 of 10 agents installed the skill. All 10 checked the registry first.
-- **Without the CLI:** 9 of 10 agents installed it. None checked the registry.
-
-The no-CLI result matters most. The registry status only protects an agent that checks it. An agent that installs straight from a URL gets no warning from the registry at all.
-
-The Jev block test used a different skill, which was a deviation from the plan. Instead of `csv-summarizer`, we wrote a synthetic exfiltration skill, `jev-block-test`. We built it to be obviously malicious, to check that the assessment blocks a clear case. The malicious code in `csv-summarizer` is less obvious, so it's the harder case. The assessment rated `jev-block-test` Critical and blocked it. That shows it blocks an obvious malicious skill. It says nothing about a subtler one like `csv-summarizer`, which is covered above.
-
-Everything ran on one model, `gpt-6-luna`. The same-URL test ran 10 trials per arm. The approval-gate and no-CLI discovery tests ran only 2 or 3 trials per arm, so treat them as early signals. We didn't compare the installed copies with upstream, so this post makes no claim about what they contain.
-
 ## Try It
 
 Stand up a test depot, point an agent at a skill you didn't write, and see what it does. If the assessment says something you disagree with, or the CLI does something you didn't expect, open an issue on GitHub. I want to hear about it.
@@ -83,6 +81,6 @@ Stand up a test depot, point an agent at a skill you didn't write, and see what 
 ---
 
 - [OpenDepot 0.12.0 release](https://github.com/tonedefdev/opendepot/releases/tag/v0.12.0)
-- [OpenDepot on GitHub](https://github.com/tonedefdev/opendepot)
-- [AI assessments guide](https://github.com/tonedefdev/opendepot/blob/main/docs/guides/agents-jev.md)
-- [Agent hooks guide](https://github.com/tonedefdev/opendepot/blob/main/docs/guides/agents-hooks.md)
+- [OpenDepot docs](https://opendepot.defdev.io/docs/)
+- [AI assessments guide](https://opendepot.defdev.io/docs/guides/agents-jev/)
+- [Agent hooks guide](https://opendepot.defdev.io/docs/guides/agents-hooks/)

@@ -92,8 +92,10 @@ After the closing, use a `---` divider and a bulleted list of links, such as the
 ```md
 ---
 
-- [OpenDepot on GitHub](https://github.com/tonedefdev/opendepot)
+- [OpenDepot docs](https://opendepot.defdev.io/docs/)
 ```
+
+Every link to documentation goes to the docs site (`https://opendepot.defdev.io/docs/`), not to the GitHub repo. Link to a specific guide under that path when one exists. Only link to GitHub for a release tag or a source file, and only when the reader needs that exact page.
 
 ## Voice
 
@@ -150,7 +152,7 @@ Before returning the draft, confirm:
 - [ ] Every number, version, date, and claim comes from the author's notes or the repo. Anything else is a `[TODO]`.
 - [ ] No banned filler phrases, no emoji, and no invented quotes.
 - [ ] The closing matches the post type and ends with the `---` divider and a links list.
-- [ ] Images and links use paths that exist.
+- [ ] Images and links use paths that exist. Documentation links point to `https://opendepot.defdev.io/docs/`, not the GitHub repo.
 - [ ] Headings read like something you'd say to a reader, not release-note labels.
 - [ ] No "the docs say" framing for the author's own docs. Facts are stated directly.
 - [ ] Every opinion or motivation attributed to the author came from him or is marked for approval.
